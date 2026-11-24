@@ -9,15 +9,9 @@
     "require": [
         "Vendor:>=1.7.0"
     ],
-    "version": "1.5.1",
+    "version": "1.6.0",
     "author": "ModStart",
     "description": "SMTP邮箱发送配置",
     "config": [],
-    "modstartVersion": ">=6.0.0",
-    "types": [
-        "Admin"
-    ],
-    "tags": [
-        "邮件"
-    ]
+    "modstartVersion": ">=6.0.0"
 }

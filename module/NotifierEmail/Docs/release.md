@@ -1,12 +1,8 @@
-## [Unreleased]
+## 1.4.0 支持自定义 HTML 通知内容，支持 Laravel 13 / PHP 8.5
 
-- 新增：模块 README 集成说明（module/NotifierEmail/README.md，其他系统集成先读此文件）
-- 优化：截图命名统一为 `<设备前缀>.<页面>.png`（pc / pcFull / m / mFull，后台页面为 pc.）
-- 优化：模块预览图路径统一到 Temp/ScreenShotImage
-- 优化：截图脚本迁移到 Test/ScreenShot.php，截图产物输出到 Temp/ScreenShotImage
-- 优化：邮件通知内容中的链接自动渲染为可点击链接
-- 优化：多语言管理菜单显示优化
-- 新增：支持 Laravel 13 / PHP 8.5，config.json 环境声明新增 laravel13
+- 新增：支持 Laravel 13 / PHP 8.5 运行环境，在最新框架与 PHP 版本下可正常使用
+- 优化：邮件通知支持调用方传入专用 HTML 内容（如带模块长图的通知），未传时沿用原内容，钉钉 / 企业微信等文本渠道不受影响
+- 优化：通知邮件里的链接自动渲染为可点击链接
 
 ---
 

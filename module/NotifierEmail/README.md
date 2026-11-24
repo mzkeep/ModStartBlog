@@ -27,6 +27,23 @@
 - 后台管理：`Admin/routes.php`（挂载在 `/{adminPath}/` 下）
 - CLI 接口：`AdminCli/api.json`（挂载在 `/{adminPath}/cli/` 下，见 `module/AdminCli/README.md`）
 
+## 通知内容与邮件专用 HTML
+
+邮件渠道注册为 `NotifierProviders` 中的一个驱动（`EmailNotifierProvider`），业务方通过统一入口调用：
+
+```php
+\Module\Vendor\Provider\Notifier\NotifierProvider::notify($biz, $title, $content, $param);
+```
+
+- `$content` 支持字符串（HTML 或纯文本）或「字段名 => 值」数组（模板中渲染为表格）。
+- `$param['html']`：邮件专用 HTML。传入时会**替代** `$content` 作为邮件正文，`$content` 仍会发给其它渠道（钉钉 / 企业微信只支持 `text`，不会渲染 HTML）。
+- `$param['viewUrl'] / viewText`、`processUrl / processText`：邮件底部按钮（查看内容 / 立即处理）。
+- 收件人取后台配置 `NotifierEmail_Biz_<biz>`，未配置时回落到 `NotifierEmail_DefaultEmail`。
+
+> 邮件正文里的图片必须使用**公网可访问的绝对地址**（`<img src="https://...">`）。
+> 不要用 `data:` base64 内嵌：Gmail 不渲染 data URI 图片，且正文超过约 102KB 会被折叠截断。
+
+
 ## 测试
 
 - Api 测试：`Test/Api/`

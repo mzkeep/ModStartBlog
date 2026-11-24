@@ -6,18 +6,10 @@
         "laravel9",
         "laravel13"
     ],
-    "types": [
-        "Arch",
-        "Admin"
-    ],
-    "tags": [
-        "人工智能",
-        "API驱动"
-    ],
     "require": [
         "Vendor:>=2.4.0"
     ],
-    "version": "1.1.2",
+    "version": "1.2.0",
     "modstartVersion": ">=6.0.0",
     "author": "ModStart",
     "description": "基于API接口提供文本自动审核",

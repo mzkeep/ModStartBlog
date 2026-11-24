@@ -1,10 +1,6 @@
 {
     "name": "Blog",
     "title": "博客系统",
-    "types": [
-        "PC",
-        "Mobile"
-    ],
     "require": [
         "Partner",
         "Banner",
@@ -15,11 +11,8 @@
         "laravel9",
         "laravel13"
     ],
-    "tags": [
-        "博客"
-    ],
     "modstartVersion": ">=6.0.0",
-    "version": "4.2.1",
+    "version": "4.3.0",
     "author": "ModStart",
     "description": "提供一个基础的博客系统",
     "suggest": [
