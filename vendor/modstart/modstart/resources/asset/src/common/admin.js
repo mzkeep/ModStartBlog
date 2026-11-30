@@ -1,5 +1,20 @@
 window._rootWindow = MS.util.getRootWindow();
 window._pageTabManager = {
+    /**
+     * 打开后台页面
+     * 标签页管理只在「开启标签页的桌面端根窗口」创建，
+     * 手机端（<=50rem）、关闭标签页（modstart.admin.tabsEnable=false）或标签页内页面使用该兜底实现：
+     * 优先交给根窗口的标签页管理打开，否则当前窗口直接跳转
+     */
+    open: function (url, title, option) {
+        var rootWindow = window._rootWindow;
+        if (rootWindow && rootWindow !== window
+            && rootWindow._pageTabManager
+            && typeof rootWindow._pageTabManager.open === 'function') {
+            return rootWindow._pageTabManager.open(url, title, option);
+        }
+        window.location.href = url;
+    },
     closeFromTab: function () {
         if (window == parent.window) {
             return
